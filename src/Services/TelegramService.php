@@ -24,7 +24,11 @@ class TelegramService
     {
         $this->mainChatId = getenv('MAIN_CHAT_ID');
         $this->suggestChatId = getenv('SUGGEST_CHAT_ID');
-        $this->bot = new Api(getenv('TELEGRAM_BOT_TOKEN'));
+        $apiOrigin = rtrim(trim(getenv('TELEGRAM_API_URL') ?: 'https://api.telegram.org'), '/');
+        if (!in_array($apiOrigin, ['https://api.telegram.org', 'https://api.phenogram.io'], true)) {
+            throw new \InvalidArgumentException('TELEGRAM_API_URL must be the official or Phenogram HTTPS origin');
+        }
+        $this->bot = new Api(getenv('TELEGRAM_BOT_TOKEN'), baseBotUrl: $apiOrigin . '/bot');
     }
 
     #[ActivityMethod(name: 'sendToMainChat')]
