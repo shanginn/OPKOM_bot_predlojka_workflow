@@ -10,6 +10,7 @@ serviceAccount:
   name: "workflow"
 
 env:
+  TELEGRAM_API_URL: "https://api.telegram.org"
   TEMPORAL_CLI_ADDRESS: "temporal-frontend.temporal:7233"
   MAIN_CHAT_ID: "@OPKOM"
   SUGGEST_CHAT_ID: "-1001780782284"
